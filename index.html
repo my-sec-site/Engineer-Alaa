@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta name="referrer" content="no-referrer" />
+  <title>اسمي | طالب أمن سيبراني</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>اسمي الكامل</h1>
+    <p class="subtitle">طالب أمن سيبراني — أتعلم، أوثّق، وأبني أدوات مساعدة.</p>
+    <nav>
+      <a href="#tools">الأدوات</a>
+      <a href="#writeups">الكتابات</a>
+      <a href="#contact">التواصل</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="tools">
+      <h2>الأدوات والمشاريع</h2>
+      <div id="tools-list" class="grid"></div>
+    </section>
+
+    <section id="writeups">
+      <h2>أحدث الكتابات</h2>
+      <article class="card">
+        <h3>مقالي الأول قريباً</h3>
+        <p>سأوثّق هنا خطوات الفحص والتحليل بأسلوب واضح ومنظم.</p>
+      </article>
+    </section>
+
+    <section id="contact">
+      <h2>التواصل</h2>
+      <p>GitHub · LinkedIn · البريد الإلكتروني</p>
+    </section>
+  </main>
+
+  <script>
+    fetch('projects.json')
+      .then((res) => res.json())
+      .then((items) => {
+        const box = document.getElementById('tools-list');
+        items.forEach((item) => {
+          const card = document.createElement('article');
+          card.className = 'card';
+
+          const title = document.createElement('h3');
+          title.textContent = item.name;
+
+          const desc = document.createElement('p');
+          desc.textContent = item.summary;
+
+          const link = document.createElement('a');
+          link.textContent = 'عرض المستودع';
+          link.rel = 'noopener noreferrer';
+          if (typeof item.repo === 'string' && /^https:\/\//.test(item.repo)) {
+            link.href = item.repo;
+          } else {
+            link.href = '#tools';
+          }
+
+          card.append(title, desc, link);
+          box.appendChild(card);
+        });
+      })
+      .catch(() => {
+        document.getElementById('
